@@ -157,4 +157,10 @@ social:
   links:
     - "https://github.com/MMAILAB-NTNUEE"
 twitter_cards: true
+<<<<<<< Updated upstream
 og_image: "/assets/images/MMAILAB_Logo_v2.png"
+=======
+og_image: "/assets/images/MMAILAB_Logo_v2.png"
+# Academic CV link shown on the homepage
+academic_cv_url: "/assets/files/academic-cv.pdf"
+>>>>>>> Stashed changes
