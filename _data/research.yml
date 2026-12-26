@@ -1,0 +1,46 @@
+# Research page content (shown on /research/ and the homepage)
+
+intro: "Our lab focuses on developing cutting-edge DL algorithms and artificial intelligence systems that solve real-world problems across multiple domains."
+directions_intro: "Our active research spans multimodal perception, efficient and hardware-aware AI, and learning-based low-level vision. A number of these efforts are conducted with industry partners or are currently under peer review, so detailed results and publications will be released as the work matures."
+directions:
+
+  - title: "Vision–Language Models"
+    text: "Multimodal vision–language models (VLMs) for joint image–text understanding, visual grounding, and reasoning, including the adaptation and alignment of large VLMs for domain-specific perception."
+
+  - title: "Object Detection & Segmentation"
+    text: "Robust object detection and semantic/instance segmentation, with an emphasis on accuracy and reliability under challenging, real-world visual conditions."
+
+  - title: "Efficient AI on Edge Devices"
+    text: "Lightweight neural architectures together with model compression and quantization for low-latency, energy-efficient inference on resource-constrained edge platforms."
+
+  - title: "Hardware–Software Co-Design"
+    text: "Designing hardware-friendly AI models from a deployment-aware perspective, jointly optimizing algorithms and accelerators for SoC/FPGA targets under memory, throughput, and power budgets."
+
+  - title: "RAW-Domain Learning & AI-ISP"
+    text: "AI-based image signal processing that learns directly in the RAW sensor domain, rather than the conventional sRGB domain, to fully exploit sensor information for downstream vision tasks."
+
+  - title: "Foundation Vision Models for Low-Level Vision"
+    text: "Adapting large-scale foundation vision models as priors and backbones for downstream low-level vision applications such as restoration, enhancement, and reconstruction."
+
+  - title: "Implicit Neural Color Representations"
+    text: "Implicit neural representation (INR)-based 3D look-up tables (3D LUTs) for learnable color transformation, color-space conversion, and color-difference / chromatic-aberration correction."
+
+  - title: "Cross-Camera Auto-Annotation for Autonomous Driving"
+    text: "Automatic annotation of multi-camera, surround-view autonomous-driving imagery, exploiting cross-camera geometric and temporal consistency to generate high-quality perception labels while greatly reducing manual labeling effort."
+focus:
+
+  - title: "Hyperspectral Image Enhancement"
+    text: "Developing advanced algorithms to enhance the quality and information content of hyperspectral imagery by fusing low-resolution hyperspectral data with high-resolution multispectral images, generating high-resolution outputs with improved spatial and spectral details for more accurate remote sensing analysis."
+    url: "/publications/hyperspectral-enhancement/"
+
+  - title: "Image Deraining"
+    text: "Creating innovative techniques for removing rain streaks and raindrops from images and videos, improving visibility and enabling better performance of computer vision systems in adverse weather conditions."
+    url: "/publications/image-deraining/"
+
+  - title: "Image Dehazing"
+    text: "Developing specialized algorithms to remove haze interference from images, restoring clarity and color fidelity while preserving structural details for improved visibility in applications ranging from photography to autonomous vehicle navigation."
+    url: "/publications/image-dehazing/"
+
+  - title: "Super Resolution"
+    text: "Developing advanced algorithms to generate high-resolution images from low-resolution inputs, recovering fine details and enhancing visual quality beyond the limitations of capture devices."
+    url: "/publications/super-resolution/"

@@ -1,0 +1,84 @@
+---
+import { Briefcase, Check, Mail, MapPin, Phone } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Beam from '../components/fx/Beam';
+
+const fit = [
+  { title: 'Self-Discipline', text: 'You meet deadlines responsibly and proactively drive your own research progress.' },
+  { title: 'Programming Skills', text: 'Proficiency in using large language models (LLMs) and AI agents.' },
+  { title: 'Image Processing Experience', text: 'Experience with OpenCV. A passion for photography is a bonus!' },
+  { title: 'Deep Learning Fundamentals', text: 'Experience with PyTorch or having taken an ML/DL course.' },
+];
+---
+
+<Base title="Contact & Join Us" description="Connect with our research team. Shape the future of AI and computer vision.">
+  <PageHero eyebrow="MMAILAB — National Taiwan Normal University" title="Contact & Join Us" subtitle="Connect with our research team. Shape the future of AI and computer vision." />
+
+  <section class="container section join">
+    <div class="intro">
+      <h2>Join Our Lab</h2>
+      <p>Prof. Kang currently accepts students through the <strong>Graduate Institute of Electrical Engineering</strong> and the <strong>Graduate Institute of AI Cross-Disciplinary Studies</strong>.</p>
+      <p>If you are interested in research on deep learning applied to computer vision, feel free to reach out to a lab member or schedule a meeting with Prof. Kang.</p>
+      <p class="open"><Briefcase /><span>Currently accepting <strong>Undergraduate</strong>, <strong>Master's</strong>, and <strong>PhD</strong> students</span></p>
+    </div>
+    <Beam client:visible>
+      <div class="card">
+        <h3>This Lab Might Be a Good Fit If You Have…</h3>
+        <ul class="fit">
+          {fit.map((f) => (
+            <li>
+              <Check class="check" />
+              <div><h4>{f.title}</h4><p class="muted">{f.text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Beam>
+  </section>
+
+  <section class="container section">
+    <div class="section-head"><h2>Get in Touch</h2></div>
+    <div class="grid cols-3">
+      <div class="card info">
+        <span class="tile"><MapPin /></span>
+        <h3>Lab Location</h3>
+        <address class="muted">4F, Technology Building<br />Dept. of Electrical Engineering<br />National Taiwan Normal University<br />162, Sec. 1, Heping E. Rd.<br />Taipei 10610, Taiwan</address>
+      </div>
+      <div class="card info">
+        <span class="tile"><Mail /></span>
+        <h3>Email</h3>
+        <a class="main" href="mailto:lwkang@ntnu.edu.tw">lwkang@ntnu.edu.tw</a>
+        <p class="muted">Feel free to email Prof. Kang directly for research inquiries.</p>
+      </div>
+      <div class="card info">
+        <span class="tile"><Phone /></span>
+        <h3>Phone & Hours</h3>
+        <a class="main" href="tel:+886277493563">(02) 7749-3563</a>
+        <p class="muted">Mon – Fri 9:00 AM – 5:00 PM</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.5rem; align-items: center; }
+  .intro { display: grid; gap: 1rem; color: var(--text-muted); }
+  .intro h2 { font-size: clamp(1.625rem, 3vw, 2rem); color: var(--text); }
+  strong { font-weight: 600; color: var(--text); }
+  .open { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem 1.125rem; border-radius: var(--radius-md); background: var(--stage); font-size: 0.9375rem; }
+  .open svg { width: 1.125rem; height: 1.125rem; flex: none; color: var(--text); }
+  .join .card { padding: 1.75rem; }
+  h3 { font-size: 1.125rem; }
+  .fit { margin-top: 1.375rem; display: grid; gap: 1.25rem; }
+  .fit li { display: flex; gap: 0.875rem; }
+  .fit :global(.check) { width: 1.5rem; height: 1.5rem; padding: 0.3125rem; border-radius: 50%; background: var(--primary); color: var(--primary-text); flex: none; }
+  h4 { font-size: 1rem; font-weight: 500; }
+  .fit p { font-size: 0.9375rem; }
+  .info { display: grid; justify-items: start; align-content: start; gap: 0.625rem; }
+  .info h3 { margin-top: 0.5rem; }
+  .info .muted { font-size: 0.9375rem; }
+  .main { font-weight: 500; color: var(--accent); }
+  .main:hover { text-decoration: underline; text-underline-offset: 0.1875rem; }
+  @media (max-width: 900px) { .join { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
+</style>

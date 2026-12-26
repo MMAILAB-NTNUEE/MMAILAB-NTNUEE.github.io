@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Orb from '../components/fx/Orb';
+---
+
+<Base title="Page not found" noindex>
+  <section class="container missing">
+    <Orb client:load state="searching" />
+    <h1>Page not found</h1>
+    <p class="muted">The page may have been moved or removed.</p>
+    <a class="btn btn-primary" href="/">Back to Home</a>
+  </section>
+</Base>
+
+<style>
+  .missing { min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: 0.875rem; text-align: center; }
+  h1 { font-size: 2.125rem; margin-top: 0.75rem; }
+  .btn { margin-top: 0.625rem; }
+</style>

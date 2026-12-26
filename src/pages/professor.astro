@@ -1,0 +1,99 @@
+---
+import { BookOpen, Brain, Code, Globe, GraduationCap, Mail } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Beam from '../components/fx/Beam';
+import { professor as p } from '../lib/data';
+
+const linkIcon = (url: string) => (url.startsWith('mailto:') ? Mail : url.includes('scholar.google') ? GraduationCap : Globe);
+const courseIcons = [BookOpen, Code, Brain];
+---
+
+<Base title="About the Professor" description={p.bio[0]} image={p.photo}>
+  <PageHero eyebrow="Faculty Profile" title={p.name} subtitle={p.affiliation} />
+
+  <section class="container section profile">
+    <div class="side">
+      <Beam client:visible><div class="stage portrait"><img src={p.photo} alt={p.name} width="612" height="644" /></div></Beam>
+      <div class="links">
+        {p.links.map((l) => {
+          const Icon = linkIcon(l.url);
+          const external = /^https?:/.test(l.url);
+          return <a class="btn btn-soft" href={l.url} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><Icon />{l.label}</a>;
+        })}
+      </div>
+    </div>
+    <div class="bio">
+      <h2><span lang="zh-TW">{p.name_zh}</span> <small>{p.degree}</small></h2>
+      <p class="role">{p.role}<br />{p.role_sub}</p>
+      {p.bio.map((t) => <p>{t}</p>)}
+      <h3>Research Interests</h3>
+      <ul class="chips">{p.interests.map((t) => <li class="chip">{t}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head"><h2>Education</h2></div>
+    <ul class="grid cols-3">
+      {p.education.map((e) => <li class="card item"><span class="mono">{e.year}</span><h3>{e.degree}</h3><p class="muted">{e.school}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="section-head"><h2>Selected Awards & Honors</h2></div>
+    <ul class="grid cols-3">
+      {p.awards.map((a) => <li class="card item"><span class="mono">{a.year}</span><h3>{a.title}</h3><p class="muted">{a.org}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="container section">
+    <div class="section-head"><h2>Professional Service</h2></div>
+    <div class="stage service">
+      {p.service.map((s) => (
+        <div>
+          <h3>{s.category}</h3>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section">
+    <div class="section-head"><h2>Current Teaching</h2></div>
+    <ul class="grid cols-3">
+      {p.teaching.map((t, i) => {
+        const Icon = courseIcons[i % courseIcons.length];
+        return <li class="card course"><span class="tile"><Icon /></span><h3>{t}</h3></li>;
+      })}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .profile { display: grid; grid-template-columns: 21.25rem minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  .portrait { padding: 0.75rem; border: 1px solid var(--border); }
+  .portrait img { width: 100%; border-radius: 0.875rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.125rem; }
+  .links a { flex: 1; }
+  .bio { display: grid; gap: 1rem; }
+  .bio h2 { font-size: 1.875rem; }
+  small { font-size: 1rem; color: var(--text-subtle); font-weight: 400; letter-spacing: 0; }
+  .role { color: var(--text-muted); }
+  .bio h3 { font-size: 1.0625rem; margin-top: 0.625rem; }
+  .bio .chip { font-size: 0.8125rem; padding: 0.375rem 0.8125rem; }
+  .item { display: grid; align-content: start; gap: 0.375rem; }
+  h3 { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .item p { font-size: 0.875rem; }
+  .service { padding: 2rem; display: grid; gap: 2rem; }
+  .service > div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1rem 2rem; }
+  .service > div + div { border-top: 1px solid var(--border); padding-top: 2rem; }
+  .service li { font-size: 0.9375rem; color: var(--text-muted); }
+  .service li + li { margin-top: 0.625rem; }
+  .course { display: flex; align-items: center; gap: 1rem; padding: 0.875rem; }
+  @media (max-width: 820px) {
+    .profile, .service > div { grid-template-columns: minmax(0, 1fr); }
+    .profile { gap: 2rem; }
+    .side { max-width: 21.25rem; }
+    .service { padding: 1.5rem 1.25rem; }
+  }
+</style>

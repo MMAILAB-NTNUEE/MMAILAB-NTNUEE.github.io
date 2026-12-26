@@ -1,0 +1,21 @@
+---
+import { site } from '../lib/data';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container inner">
+    <div>
+      <p class="name">{site.title}</p>
+      <p class="muted">{site.subtitle}</p>
+    </div>
+    <p class="copy">© {year} {site.title}</p>
+  </div>
+</footer>
+
+<style>
+  .footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-block: 2.25rem; font-size: 0.875rem; }
+  .inner { display: grid; justify-items: center; gap: 1rem; text-align: center; }
+  .name { font-weight: 500; }
+  .copy { color: var(--text-subtle); font-size: 0.8125rem; }
+</style>

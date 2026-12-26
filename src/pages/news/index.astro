@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import Beam from '../../components/fx/Beam';
+import { getNews, isoDate, newsCategory, type NewsEntry } from '../../lib/news';
+
+const news = await getNews();
+const [latest] = news;
+const years = new Map<number, NewsEntry[]>();
+for (const n of news) {
+  const y = Number(isoDate(n.data.date).slice(0, 4));
+  years.set(y, [...(years.get(y) ?? []), n]);
+}
+const counts = new Map<string, number>();
+for (const n of news) {
+  const c = newsCategory(n);
+  if (c) counts.set(c, (counts.get(c) ?? 0) + 1);
+}
+const stats = [
+  { label: 'Total News Items', value: news.length },
+  ...[...counts].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([label, value]) => ({ label, value })),
+];
+---
+
+<Base title="News & Updates">
+  <PageHero title="News & Updates" subtitle="Stay updated with our latest research developments, publications, and lab activities." />
+
+  {[...years].map(([year, items]) => (
+    <section class="container section">
+      <div class="section-head"><h2>{year}</h2></div>
+      {items[0] === latest && <div class="top"><Beam client:visible><NewsCard entry={latest} featured /></Beam></div>}
+      <div class="grid cols-3">{items.filter((n) => n !== latest).map((n) => <NewsCard entry={n} />)}</div>
+    </section>
+  ))}
+
+  <section class="container section">
+    <div class="section-head"><h2>News Statistics</h2></div>
+    <dl class="grid cols-3">
+      {stats.map((s) => <div class="stage stat"><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .section { padding-block: 2rem; }
+  .top { margin-bottom: 1rem; }
+  .stat { padding: 1.5rem; display: flex; flex-direction: column-reverse; gap: 0.25rem; }
+  dd { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; }
+  dt { color: var(--text-muted); font-size: 0.875rem; }
+</style>

@@ -1,22 +1,21 @@
-# Main Navigation Menu
+# Main navigation menu.
+# highlight: true shows the item as a coloured button on the right.
 main:
   - title: "Professor"
     url: /professor/
-    
+
   - title: "Members"
     url: /member/
-    
+
   - title: "Research"
     url: /research/
-    
+
   - title: "Publications"
     url: /publications/
-    
+
   - title: "News"
     url: /news/
-    
-  # - title: "Join Us"
-  #   url: /join/
-  
+
   - title: "Contact & Join Us"
     url: /contact/
+    highlight: true

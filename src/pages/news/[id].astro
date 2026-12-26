@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import { ArrowLeft, Calendar } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getNews, isoDate, newsCategory, newsExcerpt, newsImage } from '../../lib/news';
+
+export async function getStaticPaths() {
+  return (await getNews()).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { title, date, tags, excerpt, featured_image, image_caption } = entry.data;
+const { Content } = await render(entry);
+const category = newsCategory(entry);
+// Skip the top image when the article already shows it.
+const candidate = featured_image ?? newsImage(entry);
+const image = candidate && !(entry.body ?? '').includes(candidate) ? candidate : undefined;
+---
+
+<Base title={title} description={newsExcerpt(entry) || undefined} image={candidate} type="article">
+  <article class="container post">
+    <header>
+      <p class="chips">
+        <span class="chip"><Calendar /><time datetime={isoDate(date)}>{formatDate(date)}</time></span>
+        {category && <span class="chip chip-accent">{category}</span>}
+      </p>
+      <h1>{title}</h1>
+      {excerpt && <p class="lead">{excerpt}</p>}
+    </header>
+    {image && (
+      <figure class="stage">
+        <img src={image} alt={image_caption ?? title} />
+        {image_caption && <figcaption>{image_caption}</figcaption>}
+      </figure>
+    )}
+    <div class="prose"><Content /></div>
+    {tags.length > 0 && <p class="chips">{tags.map((t) => <span class="chip">#{t}</span>)}</p>}
+    <a class="btn btn-soft" href="/news/"><ArrowLeft />Back to News</a>
+  </article>
+</Base>
+
+<style>
+  .post { max-width: 53.75rem; padding-block: 3rem; display: grid; justify-items: center; gap: 1.75rem; }
+  header { display: grid; justify-items: center; gap: 0.875rem; text-align: center; }
+  .chips { justify-content: center; }
+  h1 { font-size: clamp(1.625rem, 4vw, 2rem); letter-spacing: -0.025em; text-wrap: balance; }
+  .lead { font-size: 1.125rem; color: var(--text-muted); text-wrap: balance; }
+  figure { width: 100%; padding: 0.75rem; }
+  figure img { margin-inline: auto; max-height: 45rem; width: auto; border-radius: 0.875rem; }
+  figcaption { text-align: center; font-size: 0.875rem; color: var(--text-subtle); padding: 0.75rem 0.5rem 0.25rem; }
+  .prose { width: 100%; }
+</style>

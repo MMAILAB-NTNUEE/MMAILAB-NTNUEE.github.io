@@ -14,16 +14,10 @@ partners:
     url: "https://www.nstc.gov.tw/"
     active: true
 
-  - name: "Coretronic"
-    name_zh: "中強光電 "
-    logo: "/assets/images/Coretronic.png"
-    url: "https://www.coretronic.com"
-    active: true
-
-  - name: "Realtek"
-    name_zh: "瑞昱半導體"
-    logo: "/assets/images/REALTEK.png"
-    url: "https://www.realtek.com"
+  - name: "Industrial Technology Research Institute"
+    name_zh: "工業技術研究院"
+    logo: "/assets/images/ITRI.png"
+    url: "https://www.itri.org.tw"
     active: true
 
   - name: "E Ink"
@@ -32,10 +26,16 @@ partners:
     url: "https://tw.eink.com"
     active: true
 
-  - name: "Industrial Technology Research Institute"
-    name_zh: "工業技術研究院"
-    logo: "/assets/images/ITRI.png"
-    url: "https://www.itri.org.tw"
+  - name: "Realtek"
+    name_zh: "瑞昱半導體"
+    logo: "/assets/images/REALTEK.png"
+    url: "https://www.realtek.com"
+    active: true
+
+  - name: "Coretronic"
+    name_zh: "中強光電 "
+    logo: "/assets/images/Coretronic.png"
+    url: "https://www.coretronic.com"
     active: true
 
 #   - name: "Microsoft Research Asia"

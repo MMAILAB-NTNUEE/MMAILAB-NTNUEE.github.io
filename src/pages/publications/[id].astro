@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import { ArrowLeft } from '@lucide/astro';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('topics')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base title={entry.data.title}>
+  <PageHero eyebrow="Research" title={entry.data.title} />
+  <article class="container layout">
+    <div class="prose"><Content /></div>
+    <a class="btn btn-soft back" href="/research/"><ArrowLeft />Back to Research</a>
+  </article>
+</Base>
+
+<style>
+  .layout { padding-block: 1.5rem 3rem; display: grid; justify-items: center; gap: 2.5rem; }
+  .prose { width: 100%; max-width: 53.75rem; }
+</style>

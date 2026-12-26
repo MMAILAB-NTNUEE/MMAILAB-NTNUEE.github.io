@@ -46,6 +46,8 @@ This guide explains how to add news items to the MMAILAB website. The news syste
    ```
 
 4. **Save the file** and commit it to the repository
+   - The website rebuilds automatically after a push to `main`
+   - The file name becomes the page address, so do not rename a file after publishing
 
 ## Front Matter Fields Explained
 
@@ -85,8 +87,12 @@ This guide explains how to add news items to the MMAILAB website. The news syste
 
 ## Adding Images
 
-1. Place images in the `/assets/images/news/` folder
-2. Reference them with the path `/assets/images/news/your-image.jpg`
+1. Place images in the `public/assets/images/news/` folder (create it if it does not exist)
+2. Reference them **without** `public`, as `/assets/images/news/your-image.jpg`
+
+In the article text the path must start with `/`, otherwise the website will not build.
+
+Cards in the Awards category show the whole image (good for certificates). Other categories crop the image to fill the card.
 
 ## Example
 

@@ -36,14 +36,6 @@ current_students:
       coffee_chat: "Coffee chat for Master"
       other: "EE"
 
-    - name: "鍾佳妤"
-      program: "2.5 Year"
-      other: "EE"
-
-    - name: "顏福翔"
-      program: "2.5 Year"
-      other: "EE"
-
     - name: "游筑伊"
       program: "2nd Year"
       other: "EE"
@@ -121,16 +113,16 @@ current_students:
       other: "AI"
 
     # - name: "xxx"
-    # program: "xxx"
-    # photo: null
-    # initials: "LH"
-    # research_areas:
-    #   - "Attention Mechanisms"
-    #   - "Efficient Computing"
-    #   - "Visual Recognition"
-    # email: "lisa.huang@ntnu.edu.tw"
-    # github: "#"
-    # linkedin: "#"
+    #   program: "xxx"
+    #   photo: null
+    #   initials: "LH"
+    #   research_areas:
+    #     - "Attention Mechanisms"
+    #     - "Efficient Computing"
+    #     - "Visual Recognition"
+    #   email: "lisa.huang@ntnu.edu.tw"
+    #   github: "#"
+    #   linkedin: "#"
 
   undergraduates:
     - name: "蔡杰宇"
@@ -231,13 +223,13 @@ current_students:
 
   # exchange:
   #   - name: "Student Name"
-  #   program: "Exchange Program"
-  #   home_university: "University Name"
-  #   duration: "Sep 2024 - Feb 2025"
-  #   research_areas:
-  #     - "Computer Vision"
-  #     - "Deep Learning"
-  #   email: "email@example.com"
+  #     program: "Exchange Program"
+  #     home_university: "University Name"
+  #     duration: "Sep 2024 - Feb 2025"
+  #     research_areas:
+  #       - "Computer Vision"
+  #       - "Deep Learning"
+  #     email: "email@example.com"
 
 # Graduated Students & Thesis Archive
 graduated_students:

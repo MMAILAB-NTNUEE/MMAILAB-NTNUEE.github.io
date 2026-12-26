@@ -72,27 +72,4 @@ components
 
 ## Paper Link
 
-<div class="publication-button">
-    <a href="https://ieeexplore.ieee.org/document/8931240" class="btn btn--primary btn--large">View Paper</a>
-</div>
-
-<style>
-    .publication-button {
-        margin: 30px 0;
-        text-align: center;
-    }
-    .btn--primary {
-        background-color: #17A589;
-        color: white;
-        padding: 15px 25px;
-        border-radius: 5px;
-        font-weight: bold;
-        text-decoration: none;
-        display: inline-block;
-        transition: background-color 0.3s ease;
-    }
-    .btn--primary:hover {
-        background-color:rgb(109, 33, 35);
-        text-decoration: none;
-    }
-</style>
+<a class="btn btn-primary" href="https://ieeexplore.ieee.org/document/8931240" target="_blank" rel="noopener">View Paper</a>

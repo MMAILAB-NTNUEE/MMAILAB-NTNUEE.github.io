@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/roboto-mono/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { title, description = site.description, image = site.logo, type = 'website', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} - ${site.title}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ResearchOrganization',
+  name: site.title,
+  url: Astro.site,
+  logo: new URL(site.logo, Astro.site),
+  description: site.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Taipei', addressCountry: 'TW' },
+  parentOrganization: { '@type': 'EducationalOrganization', name: 'National Taiwan Normal University' },
+};
+---
+
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href={site.logo} />
+    <link rel="apple-touch-icon" href={site.logo} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.short_name} News`} href="/feed.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      // Runs before first paint so a saved dark theme never flashes white.
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+          document.querySelector('meta[name=theme-color]').content = '#121212';
+        }
+      } catch {}
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <noscript>
+      <style is:inline>
+        #theme-toggle, #menu-toggle { display: none !important; }
+        @media (max-width: 900px) { .header { position: static !important; } #mobile-menu { display: block !important; position: static !important; } }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a class="skip-link btn btn-primary" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>

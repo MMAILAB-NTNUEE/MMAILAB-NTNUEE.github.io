@@ -1,0 +1,43 @@
+---
+import NewsMedia from './NewsMedia.astro';
+import { formatDate, isoDate, newsCategory, newsExcerpt, newsUrl, type NewsEntry } from '../lib/news';
+interface Props { entry: NewsEntry; featured?: boolean; heading?: 'h2' | 'h3' }
+const { entry, featured = false, heading: Heading = 'h3' } = Astro.props;
+const category = newsCategory(entry);
+---
+
+<a href={newsUrl(entry)} class:list={['card', 'news', { featured }]}>
+  <div class="frame"><NewsMedia entry={entry} eager={featured} /></div>
+  <div class="body">
+    <p class="meta">
+      <time class="mono" datetime={isoDate(entry.data.date)}>{formatDate(entry.data.date)}</time>
+      {category && <span class="chip">{category}</span>}
+    </p>
+    <Heading>{entry.data.title}</Heading>
+    <p class="muted">{newsExcerpt(entry, featured ? 220 : 120)}</p>
+    {entry.data.tags.length > 0 && (
+      <p class="tags mono">{entry.data.tags.map((t) => `#${t}`).join('  ')}</p>
+    )}
+  </div>
+</a>
+
+<style>
+  .news { display: flex; flex-direction: column; gap: 1.125rem; padding: 0.75rem; height: 100%; }
+  .frame { aspect-ratio: 16 / 10; }
+  .body { padding: 0 0.625rem 0.75rem; display: flex; flex-direction: column; gap: 0.625rem; flex: 1; }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  :is(h2, h3) { font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .muted { font-size: 0.875rem; }
+  /* Keep Chinese names on one line */
+  :is(h2, h3), .muted { word-break: keep-all; overflow-wrap: anywhere; }
+  .tags { margin-top: auto; }
+  @media (min-width: 901px) {
+    .featured { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.75rem; }
+    .featured .frame { aspect-ratio: 16 / 9; }
+    .featured .body { justify-content: center; padding: 0.75rem 1.5rem 0.75rem 0; gap: 0.875rem; }
+    .featured :is(h2, h3) { font-size: 1.625rem; line-height: 1.25; letter-spacing: -0.02em; }
+    .featured .muted { font-size: 1rem; }
+    .featured .meta { justify-content: start; }
+    .featured .tags { margin-top: 0; }
+  }
+</style>
